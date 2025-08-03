@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ProjectApi\\ProjectApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "UserSubscribtions\\UserSubscribtions.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

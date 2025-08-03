@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  projectapi:
+    build:
+      context: .
+      dockerfile: ProjectApi/Dockerfile
+    ports:
+      - "5000:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - MongoDbSettings__ConnectionString=mongodb://host.docker.internal:27017
+      - UserApiSettings__BaseUrl=http://usersubscribtions/
+    depends_on:
+      - usersubscribtions
+
+  usersubscribtions:
+    build:
+      context: .
+      dockerfile: UserSubscribtions/Dockerfile
+    ports:
+      - "5001:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=host.docker.internal;Port=5432;Database=subscriptionsdb;Username=postgres;Password=password
